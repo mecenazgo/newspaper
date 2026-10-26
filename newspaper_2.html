@@ -598,6 +598,756 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
 }
 
   </style>
+  <style id="editorial-newspaper-redesign-v2">
+/* ==============================================================
+   MECENAS.COM · EDICIÓN DE PERIÓDICO
+   Visual continuity below “¿Qué significa ser un Mecenas?”
+   All styles are limited to the editorial explorer, evolution,
+   Casino feature, and footer. The newspaper homepage stays intact.
+   ============================================================== */
+
+/* The page's editorial design tokens: parchment, ink, gold, fine rules. */
+#descubre-mecenazgo,
+#evolucion-del-creador,
+#casino-de-puerto-rico,
+#pie-de-pagina {
+  --below-paper: #fbfaf8;
+  --below-ink: #10213e;
+  --below-body: #4e5059;
+  --below-gold: #a88949;
+  --below-gold-dark: #96773c;
+  --below-line: #dcdcd9;
+  --below-soft: #f5f3ee;
+  color: var(--below-ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* 01. Interactive history feature — laid out like an editorial spread. */
+#descubre-mecenazgo.mx3-section {
+  width: calc(100% - 48px);
+  max-width: 1524px;
+  margin: 72px auto 0;
+  padding: 24px 0 34px;
+  background: transparent;
+  border-top: 1px solid var(--below-line);
+}
+#descubre-mecenazgo .mx3-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin: 0 0 22px;
+}
+#descubre-mecenazgo .mx3-kicker {
+  font: 700 11px/1.45 Georgia, serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--below-gold-dark);
+  margin: 0 0 10px;
+  gap: 10px;
+}
+#descubre-mecenazgo .mx3-kicker::before {
+  background: var(--below-gold);
+  width: 23px;
+}
+#descubre-mecenazgo .mx3-top h2 {
+  font: 700 clamp(31px, 3.1vw, 45px)/1.08 Georgia, serif;
+  letter-spacing: -1.3px;
+  color: var(--below-ink);
+  margin: 0;
+}
+#descubre-mecenazgo .mx3-top h2 em {
+  color: var(--below-gold-dark);
+  font-style: italic;
+  font-weight: 400;
+}
+#descubre-mecenazgo .mx3-intro {
+  max-width: 760px;
+  font: 400 15px/1.58 Georgia, serif;
+  color: var(--below-body);
+  margin: 10px 0 0;
+}
+#descubre-mecenazgo .mx3-modes {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--below-line);
+  background: transparent;
+  box-shadow: none;
+}
+#descubre-mecenazgo .mx3-mode {
+  font: 700 13px/1.1 Georgia, serif;
+  color: #696a70;
+  padding: 10px 5px 12px;
+  min-height: 36px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 2px solid transparent;
+  transform: translateY(1px);
+}
+#descubre-mecenazgo .mx3-mode:hover { color: var(--below-gold-dark); }
+#descubre-mecenazgo .mx3-mode[aria-selected="true"] {
+  background: transparent;
+  color: var(--below-ink);
+  border-bottom-color: var(--below-gold);
+  box-shadow: none;
+}
+
+#descubre-mecenazgo .mx3-stage {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--below-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+#descubre-mecenazgo .mx3-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 21px 17px 16px;
+  background: #f4f2ed;
+  border-right: 1px solid var(--below-line);
+}
+#descubre-mecenazgo .mx3-rail-heading {
+  font: 700 10px/1.4 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
+  color: var(--below-gold-dark);
+  padding: 0 0 14px;
+  border-bottom: 1px solid #dedbd4;
+}
+#descubre-mecenazgo .mx3-chapters { gap: 0; }
+#descubre-mecenazgo .mx3-chapter {
+  width: 100%;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 6px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #dedbd4;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+#descubre-mecenazgo .mx3-chapter:hover {
+  background: #eeebe3;
+  transform: none;
+}
+#descubre-mecenazgo .mx3-chapter[aria-current="step"] {
+  border: 0;
+  border-bottom: 1px solid #d4c5a6;
+  background: #eae4d7;
+  box-shadow: inset 3px 0 0 var(--below-gold);
+}
+#descubre-mecenazgo .mx3-chapter[aria-current="step"]:before { display: none; }
+#descubre-mecenazgo .mx3-chapter-thumb,
+#descubre-mecenazgo .mx3-chapter-thumb:after {
+  border-radius: 1px;
+}
+#descubre-mecenazgo .mx3-chapter-thumb {
+  width: 48px;
+  height: 54px;
+  flex: 0 0 48px;
+  background: #c2ae89;
+}
+#descubre-mecenazgo .mx3-chapter-thumb:before {
+  font: italic 23px Georgia, serif;
+}
+#descubre-mecenazgo .mx3-chapter-number {
+  color: var(--below-gold-dark);
+  font: 700 10px/1.2 Georgia, serif;
+  letter-spacing: .7px;
+  margin: 0 0 6px;
+}
+#descubre-mecenazgo .mx3-chapter-name {
+  color: var(--below-ink);
+  font: 700 15px/1.18 Georgia, serif;
+}
+#descubre-mecenazgo .mx3-rail-bottom {
+  margin: auto 0 0;
+  padding: 20px 3px 0;
+  border-top: 0;
+}
+#descubre-mecenazgo .mx3-monogram {
+  font: italic 31px Georgia, serif;
+  color: var(--below-gold);
+}
+#descubre-mecenazgo .mx3-rail-bottom span:last-child {
+  font: 700 10px/1.4 Georgia, serif;
+  letter-spacing: 1px;
+  color: #717078;
+}
+
+#descubre-mecenazgo .mx3-content {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  background: var(--below-paper);
+}
+#descubre-mecenazgo .mx3-copy {
+  padding: clamp(24px, 3vw, 45px) clamp(21px, 2.8vw, 43px) 24px;
+  min-width: 0;
+}
+#descubre-mecenazgo .mx3-meta {
+  margin-bottom: clamp(20px, 2.2vw, 34px);
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--below-line);
+  font: 700 10px/1.3 Georgia, serif;
+  letter-spacing: 1.15px;
+  color: var(--below-gold-dark);
+}
+#descubre-mecenazgo .mx3-meta-index { color: #727179; }
+#descubre-mecenazgo .mx3-meta-index::before { background: #c0a778; }
+#descubre-mecenazgo .mx3-copy h3 {
+  font: 700 clamp(27px, 2.35vw, 37px)/1.14 Georgia, serif;
+  letter-spacing: -.7px;
+  color: var(--below-ink);
+  margin: 0 0 17px;
+}
+#descubre-mecenazgo .mx3-summary {
+  font: 400 15.5px/1.62 Georgia, serif;
+  color: #454953;
+  margin: 0 0 17px;
+}
+#descubre-mecenazgo .mx3-fact {
+  border-radius: 0;
+  border-left: 2px solid var(--below-gold);
+  padding: 12px 15px;
+  background: #f2f0ea;
+  color: #4b4e55;
+  font: 400 13.5px/1.53 Georgia, serif;
+  margin: 0 0 16px;
+}
+#descubre-mecenazgo .mx3-fact strong { color: var(--below-ink); }
+#descubre-mecenazgo .mx3-tags { gap: 6px; margin: 0 0 18px; }
+#descubre-mecenazgo .mx3-tags span {
+  background: transparent;
+  border: 1px solid #dfd9cc;
+  color: var(--below-gold-dark);
+  border-radius: 1px;
+  padding: 5px 8px;
+  font: 700 10px/1.35 Georgia, serif;
+}
+#descubre-mecenazgo .mx3-tags span:before { background: var(--below-gold); }
+#descubre-mecenazgo .mx3-actions { gap: 8px; }
+#descubre-mecenazgo .mx3-action {
+  border-radius: 0;
+  border-color: #dedbd4;
+  background: #fff;
+  padding: 10px 12px;
+}
+#descubre-mecenazgo .mx3-action strong {
+  font: 700 12px/1.3 Georgia, serif;
+  margin-bottom: 4px;
+}
+#descubre-mecenazgo .mx3-action span {
+  font: 400 11px/1.4 Georgia, serif;
+  color: #6a6b70;
+}
+#descubre-mecenazgo .mx3-action.future { background: #f4f1eb; }
+#descubre-mecenazgo .mx3-action.future strong:after { color: var(--below-gold-dark); }
+#descubre-mecenazgo .mx3-copy-bottom {
+  align-items: center;
+  border-top: 1px solid var(--below-line);
+  margin-top: auto;
+  padding-top: 18px;
+}
+#descubre-mecenazgo .mx3-inline-link {
+  color: var(--below-gold-dark);
+  border-bottom: 1px solid var(--below-gold);
+  font: 700 12px/1.4 Georgia, serif;
+  padding-bottom: 3px;
+}
+#descubre-mecenazgo .mx3-inline-link:hover { color: var(--below-ink); }
+#descubre-mecenazgo .mx3-step-dot {
+  border-radius: 0;
+  background: #dfdcd5;
+  height: 3px;
+}
+#descubre-mecenazgo .mx3-step-dot.active { background: var(--below-gold); }
+
+#descubre-mecenazgo .mx3-visual {
+  background: var(--below-ink);
+  border-left: 1px solid var(--below-line);
+}
+#descubre-mecenazgo .mx3-photo-stage {
+  min-height: 445px;
+  background: #26334a;
+}
+#descubre-mecenazgo .mx3-photo-stage::after {
+  background: linear-gradient(to bottom, #09182e12 22%, #09182e10 45%, #09182ecb 100%);
+}
+#descubre-mecenazgo .mx3-image-sheen { background: #203550; }
+#descubre-mecenazgo .mx3-image { font-size: 0; color: transparent; }
+#descubre-mecenazgo .mx3-visual-top { top: 19px; left: 20px; right: 20px; }
+#descubre-mecenazgo .mx3-visual-corner {
+  font: 700 10px/1.4 Georgia, serif;
+  letter-spacing: 1.1px;
+}
+#descubre-mecenazgo .mx3-visual-year {
+  border-radius: 1px;
+  font: 700 11px/1.2 Georgia, serif;
+  background: #10213e77;
+  backdrop-filter: none;
+  padding: 7px 10px;
+}
+#descubre-mecenazgo .mx3-photo-caption { bottom: 22px; left: 25px; right: 24px; }
+#descubre-mecenazgo .mx3-photo-caption-left p {
+  font: 700 10px/1.4 Georgia, serif;
+  letter-spacing: 1.2px;
+  color: #e0bc78;
+}
+#descubre-mecenazgo .mx3-photo-caption-left strong {
+  font: 700 21px/1.2 Georgia, serif;
+  max-width: 365px;
+}
+#descubre-mecenazgo .mx3-photo-ordinal {
+  font: 400 44px/.95 Georgia, serif;
+  color: #ffffffa6;
+}
+#descubre-mecenazgo .mx3-visual-foot {
+  min-height: 56px;
+  background: #10213e;
+  border-top: 1px solid #ffffff35;
+  padding: 9px 16px 9px 21px;
+}
+#descubre-mecenazgo .mx3-visual-foot small {
+  font: 400 11px/1.4 Georgia, serif;
+  color: #ced2da;
+}
+#descubre-mecenazgo .mx3-arrow {
+  border-radius: 1px;
+  border: 1px solid #ffffff61;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+}
+#descubre-mecenazgo .mx3-arrow:hover:not(:disabled) { background: #ffffff26; }
+#descubre-mecenazgo .mx3-note {
+  max-width: 100%;
+  margin: 12px auto 0;
+  font: 400 11px/1.55 Georgia, serif;
+  color: #77777f;
+  text-align: left;
+}
+#descubre-mecenazgo .mx3-chapter:focus-visible,
+#descubre-mecenazgo .mx3-mode:focus-visible,
+#descubre-mecenazgo .mx3-arrow:focus-visible {
+  outline-color: var(--below-gold);
+}
+
+/* 02. Evolution — preserve the source's centered story + four soft cards. */
+#evolucion-del-creador.mpr-evolution {
+  background: var(--below-paper);
+  padding: 45px 0 59px;
+  border-top: 1px solid var(--below-line);
+  border-bottom: 1px solid var(--below-line);
+}
+#evolucion-del-creador .mpr-evolution-inner {
+  width: calc(100% - 48px);
+  max-width: 1290px;
+}
+#evolucion-del-creador .mpr-evolution-lead { max-width: 820px; }
+#evolucion-del-creador .mpr-evolution-eyebrow {
+  font: 700 11px/1.4 Georgia, serif;
+  letter-spacing: 1.6px;
+  color: var(--below-gold-dark);
+}
+#evolucion-del-creador h2 {
+  font: 700 clamp(28px, 2.75vw, 39px)/1.17 Georgia, serif;
+  letter-spacing: -.9px;
+  color: var(--below-ink);
+  max-width: 800px;
+  margin: 13px auto 0;
+}
+#evolucion-del-creador .mpr-evolution-lead p {
+  max-width: 740px;
+  font: 400 15.5px/1.6 Georgia, serif;
+  color: var(--below-body);
+  margin: 13px auto 0;
+}
+#evolucion-del-creador .mpr-era-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin: 30px 0 0;
+}
+#evolucion-del-creador .mpr-era-card {
+  position: relative;
+  min-height: 199px;
+  background: #f1ede5;
+  padding: 24px 23px 25px;
+  border: 1px solid #e6dfd2;
+  border-radius: 16px;
+}
+#evolucion-del-creador .mpr-era-card:nth-child(2) { background: #f2f0e9; }
+#evolucion-del-creador .mpr-era-card:nth-child(3) { background: #f3f0e9; }
+#evolucion-del-creador .mpr-era-card:last-child {
+  background: #e5eff1;
+  border-color: #d6e3e6;
+}
+#evolucion-del-creador .mpr-era-step,
+#evolucion-del-creador .mpr-era-card:last-child .mpr-era-step {
+  color: var(--below-gold-dark);
+  font: 700 10px/1.4 Georgia, serif;
+  letter-spacing: 1.2px;
+}
+#evolucion-del-creador .mpr-era-card h3 {
+  margin: 12px 0 10px;
+  font: 700 23px/1.2 Georgia, serif;
+  letter-spacing: -.3px;
+  color: var(--below-ink);
+}
+#evolucion-del-creador .mpr-era-card p,
+#evolucion-del-creador .mpr-era-card:last-child p {
+  margin: 0;
+  font: 400 14px/1.55 Georgia, serif;
+  color: #565861;
+}
+
+/* 03. Casino — picture, institutional story, and a ruled side column. */
+#casino-de-puerto-rico.mpr-casino {
+  background: var(--below-paper);
+  border-bottom: 1px solid var(--below-line);
+  border-top: 0;
+  padding: 26px 0;
+}
+#casino-de-puerto-rico .mpr-casino-inner {
+  width: calc(100% - 48px);
+  max-width: 1524px;
+  min-height: 280px;
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 40fr) minmax(0, 23fr);
+  align-items: stretch;
+  gap: clamp(18px, 2.6vw, 42px);
+}
+#casino-de-puerto-rico .mpr-casino-photo {
+  overflow: hidden;
+  background: #e8e4dc;
+}
+#casino-de-puerto-rico .mpr-casino-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  max-height: 360px;
+  object-fit: cover;
+}
+#casino-de-puerto-rico .mpr-casino-content {
+  padding: 16px 0 14px;
+  align-self: center;
+}
+#casino-de-puerto-rico .mpr-casino-eyebrow {
+  font: 700 11px/1.3 Georgia, serif;
+  letter-spacing: 1.2px;
+  color: var(--below-gold-dark);
+}
+#casino-de-puerto-rico h2 {
+  max-width: 600px;
+  margin: 13px 0 12px;
+  font: 700 clamp(26px, 2.45vw, 38px)/1.14 Georgia, serif;
+  letter-spacing: -.8px;
+  color: var(--below-ink);
+}
+#casino-de-puerto-rico .mpr-casino-content > p:not(.mpr-casino-eyebrow) {
+  max-width: 590px;
+  font: 400 15px/1.56 Georgia, serif;
+  color: #4e5059;
+}
+#casino-de-puerto-rico .mpr-casino-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-bottom: 4px;
+  color: var(--below-gold-dark);
+  border-bottom: 1px solid var(--below-gold);
+  font: 700 13px/1.4 Georgia, serif;
+}
+#casino-de-puerto-rico .mpr-casino-link:hover {
+  color: var(--below-ink);
+  border-color: var(--below-ink);
+}
+#casino-de-puerto-rico .mpr-casino-points {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  margin: 11px 0;
+  padding: 0 0 0 25px;
+  border-left: 1px solid var(--below-line);
+  border-radius: 0;
+}
+#casino-de-puerto-rico .mpr-casino-points li {
+  padding: 13px 0;
+  border-bottom: 1px solid #e6e3de;
+  font: 700 14px/1.35 Georgia, serif;
+  color: var(--below-ink);
+  gap: 12px;
+}
+#casino-de-puerto-rico .mpr-casino-points li:last-child { border-bottom: 0; }
+#casino-de-puerto-rico .mpr-casino-points svg {
+  flex: none;
+  color: var(--below-gold-dark);
+  stroke: var(--below-gold-dark);
+  width: 21px;
+  height: 21px;
+}
+
+/* 04. Footer — a newspaper masthead and tidy link columns. */
+#pie-de-pagina.mf-footer {
+  margin: 0;
+  padding: 0;
+  background: #f1efe9;
+  color: var(--below-ink);
+  border-top: 0;
+}
+#pie-de-pagina .mf-shell {
+  max-width: 1524px;
+  width: calc(100% - 48px);
+}
+#pie-de-pagina .mf-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 31px 0;
+  border-bottom: 1px solid #dad6cc;
+}
+#pie-de-pagina .mf-feature strong {
+  font: 700 clamp(22px, 2.1vw, 30px)/1.18 Georgia, serif;
+  letter-spacing: -.5px;
+}
+#pie-de-pagina .mf-feature p {
+  color: #595a62;
+  font: 400 14px/1.52 Georgia, serif;
+  margin: 9px 0 0;
+  max-width: 760px;
+}
+#pie-de-pagina .mf-cta {
+  min-height: 39px;
+  background: linear-gradient(180deg, #b0965d, #a18449);
+  color: #fff;
+  padding: 10px 19px;
+  border-radius: 2px;
+  font: 700 13px/1.1 Georgia, serif;
+}
+#pie-de-pagina .mf-cta:hover { background: #8f733d; }
+#pie-de-pagina .mf-columns {
+  grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+  gap: clamp(25px, 3.5vw, 60px);
+  padding: 39px 0 31px;
+}
+#pie-de-pagina .mf-logo {
+  font: 700 38px/1 Georgia, serif;
+  letter-spacing: -1.8px;
+  color: var(--below-ink);
+}
+#pie-de-pagina .mf-logo em {
+  font: italic 400 35px/1 Georgia, serif;
+  color: var(--below-gold);
+  letter-spacing: -1px;
+}
+#pie-de-pagina .mf-brand p {
+  font: 400 13.5px/1.6 Georgia, serif;
+  max-width: 340px;
+  margin-top: 15px;
+  color: #595a62;
+}
+#pie-de-pagina .mf-brand small {
+  font: 700 10px/1.4 Georgia, serif;
+  letter-spacing: 1px;
+  margin-top: 17px;
+  color: var(--below-gold-dark);
+}
+#pie-de-pagina .mf-col h3 {
+  color: var(--below-ink);
+  font: 700 12px/1.35 Georgia, serif;
+  letter-spacing: 1px;
+  padding-bottom: 10px;
+  margin: 3px 0 16px;
+  border-bottom: 1px solid #dad6cc;
+}
+#pie-de-pagina .mf-col a,
+#pie-de-pagina .mf-col button {
+  font: 400 13.5px/1.4 Georgia, serif;
+  color: #565960;
+  margin-bottom: 12px;
+}
+#pie-de-pagina .mf-col a:hover,
+#pie-de-pagina .mf-col button:hover { color: var(--below-gold-dark); }
+#pie-de-pagina .mf-bottom {
+  border-top: 1px solid #dad6cc;
+  color: #72727a;
+  font: 400 11px/1.5 Georgia, serif;
+  padding: 14px 0;
+  min-height: 58px;
+}
+
+/* TABLET */
+@media (max-width: 1160px) {
+  #descubre-mecenazgo .mx3-stage { grid-template-columns: 195px minmax(0, 1fr); }
+  #descubre-mecenazgo .mx3-rail { padding: 18px 11px; }
+  #descubre-mecenazgo .mx3-chapter { min-height: 76px; gap: 8px; }
+  #descubre-mecenazgo .mx3-chapter-thumb { flex-basis: 39px; width: 39px; height: 46px; }
+  #descubre-mecenazgo .mx3-chapter-name { font-size: 13.2px; }
+  #descubre-mecenazgo .mx3-copy { padding: 27px 22px 23px; }
+  #descubre-mecenazgo .mx3-copy h3 { font-size: 28px; }
+  #descubre-mecenazgo .mx3-summary { font-size: 14px; }
+  #descubre-mecenazgo .mx3-photo-stage { min-height: 440px; }
+  #casino-de-puerto-rico .mpr-casino-inner { grid-template-columns: 35fr 41fr 24fr; gap: 22px; }
+  #casino-de-puerto-rico .mpr-casino-points { padding-left: 16px; }
+  #casino-de-puerto-rico .mpr-casino-points li { font-size: 12.5px; }
+}
+@media (max-width: 900px) {
+  #descubre-mecenazgo .mx3-top { align-items: flex-start; }
+  #descubre-mecenazgo .mx3-stage { display: flex; flex-direction: column; }
+  #descubre-mecenazgo .mx3-rail {
+    width: 100%;
+    padding: 15px 14px;
+    background: #f4f2ed;
+    border-right: 0;
+    border-bottom: 1px solid var(--below-line);
+  }
+  #descubre-mecenazgo .mx3-rail-heading {
+    padding: 0 0 8px;
+    border-bottom: 0;
+  }
+  #descubre-mecenazgo .mx3-chapters {
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    gap: 0;
+    scrollbar-width: thin;
+  }
+  #descubre-mecenazgo .mx3-chapter {
+    min-width: 0;
+    flex: 1 0 145px;
+    min-height: 64px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-left: 1px solid #dedbd4;
+    border-bottom: 0;
+  }
+  #descubre-mecenazgo .mx3-chapter:first-child { border-left: 0; }
+  #descubre-mecenazgo .mx3-chapter[aria-current="step"] {
+    border-left: 1px solid #dedbd4;
+    border-bottom: 0;
+    box-shadow: inset 0 -3px 0 var(--below-gold);
+  }
+  #descubre-mecenazgo .mx3-chapter-thumb { flex-basis: 36px; width: 36px; height: 42px; }
+  #descubre-mecenazgo .mx3-rail-bottom { display: none; }
+  #descubre-mecenazgo .mx3-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #descubre-mecenazgo .mx3-copy { padding: 27px 25px; }
+  #descubre-mecenazgo .mx3-photo-stage { min-height: 440px; }
+  #casino-de-puerto-rico .mpr-casino-inner { grid-template-columns: 1fr 1.05fr; gap: 24px; }
+  #casino-de-puerto-rico .mpr-casino-points {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 26px;
+    border-left: 0;
+    border-top: 1px solid var(--below-line);
+    padding: 10px 0 0;
+    margin: 0;
+  }
+  #casino-de-puerto-rico .mpr-casino-points li { font-size: 14px; }
+  #casino-de-puerto-rico .mpr-casino-points li:nth-last-child(2) { border-bottom: 0; }
+  #pie-de-pagina .mf-columns { grid-template-columns: 1.25fr repeat(2, minmax(0, 1fr)); gap: 28px; }
+  #pie-de-pagina .mf-columns .mf-col:last-child { grid-column: 2/-1; display: block; }
+  #pie-de-pagina .mf-columns .mf-col:last-child h3 { margin-bottom: 16px; }
+}
+
+/* MOBILE */
+@media (max-width: 670px) {
+  #descubre-mecenazgo.mx3-section,
+  #evolucion-del-creador .mpr-evolution-inner,
+  #casino-de-puerto-rico .mpr-casino-inner,
+  #pie-de-pagina .mf-shell {
+    width: calc(100% - 32px);
+  }
+  #descubre-mecenazgo.mx3-section { margin-top: 48px; padding: 22px 0 27px; }
+  #descubre-mecenazgo .mx3-top { flex-direction: column; gap: 17px; margin-bottom: 18px; }
+  #descubre-mecenazgo .mx3-top h2 { font-size: 34px; }
+  #descubre-mecenazgo .mx3-intro { font-size: 14px; line-height: 1.55; }
+  #descubre-mecenazgo .mx3-modes { align-self: flex-start; }
+  #descubre-mecenazgo .mx3-mode { font-size: 12px; }
+  #descubre-mecenazgo .mx3-rail { padding: 12px 10px; }
+  #descubre-mecenazgo .mx3-chapters { scroll-snap-type: x proximity; }
+  #descubre-mecenazgo .mx3-chapter {
+    flex: 0 0 154px;
+    scroll-snap-align: start;
+    border-left: 1px solid #dedbd4;
+    padding: 7px 8px;
+  }
+  #descubre-mecenazgo .mx3-chapter:first-child { border-left: 0; }
+  #descubre-mecenazgo .mx3-content { display: flex; flex-direction: column; }
+  #descubre-mecenazgo .mx3-visual { order: 0; border-left: 0; }
+  #descubre-mecenazgo .mx3-photo-stage {
+    min-height: 275px;
+    max-height: 380px;
+    aspect-ratio: 1.48;
+  }
+  #descubre-mecenazgo .mx3-photo-caption-left strong { font-size: 20px; }
+  #descubre-mecenazgo .mx3-photo-ordinal { font-size: 36px; }
+  #descubre-mecenazgo .mx3-visual-foot { min-height: 52px; }
+  #descubre-mecenazgo .mx3-copy { order: 1; padding: 25px 19px 20px; }
+  #descubre-mecenazgo .mx3-meta { margin-bottom: 17px; }
+  #descubre-mecenazgo .mx3-copy h3 { font-size: 29px; }
+  #descubre-mecenazgo .mx3-summary { font-size: 14px; }
+  #descubre-mecenazgo .mx3-fact { font-size: 13px; }
+  #descubre-mecenazgo .mx3-note { font-size: 10px; }
+  #evolucion-del-creador.mpr-evolution { padding: 37px 0 42px; }
+  #evolucion-del-creador h2 { font-size: 30px; }
+  #evolucion-del-creador .mpr-evolution-lead p { font-size: 14px; }
+  #evolucion-del-creador .mpr-era-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 24px; }
+  #evolucion-del-creador .mpr-era-card { min-height: auto; padding: 22px 23px; border-radius: 15px; }
+  #evolucion-del-creador .mpr-era-card h3 { font-size: 22px; margin: 9px 0; }
+  #evolucion-del-creador .mpr-era-card p { font-size: 13.5px; }
+  #casino-de-puerto-rico.mpr-casino { padding: 18px 0 27px; }
+  #casino-de-puerto-rico .mpr-casino-inner { display: flex; flex-direction: column; gap: 0; }
+  #casino-de-puerto-rico .mpr-casino-photo img { min-height: 0; height: 235px; max-height: none; }
+  #casino-de-puerto-rico .mpr-casino-content { padding: 26px 0 20px; }
+  #casino-de-puerto-rico h2 { font-size: 29px; }
+  #casino-de-puerto-rico .mpr-casino-content > p:not(.mpr-casino-eyebrow) { font-size: 14px; }
+  #casino-de-puerto-rico .mpr-casino-points { grid-template-columns: 1fr; padding-top: 8px; }
+  #casino-de-puerto-rico .mpr-casino-points li { font-size: 13.5px; padding: 12px 0; }
+  #casino-de-puerto-rico .mpr-casino-points li:nth-last-child(2) { border-bottom: 1px solid #e6e3de; }
+  #pie-de-pagina .mf-feature { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; padding: 26px 0; }
+  #pie-de-pagina .mf-feature strong { font-size: 25px; }
+  #pie-de-pagina .mf-feature p { font-size: 13px; }
+  #pie-de-pagina .mf-cta { width: 100%; }
+  #pie-de-pagina .mf-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 29px 19px; padding: 31px 0 26px; }
+  #pie-de-pagina .mf-brand { grid-column: 1/-1; }
+  #pie-de-pagina .mf-columns .mf-col:last-child { grid-column: 1/-1; }
+  #pie-de-pagina .mf-bottom { display: block; padding: 18px 0; }
+  #pie-de-pagina .mf-bottom span { display: block; }
+  #pie-de-pagina .mf-bottom span:last-child { margin-top: 8px; text-align: left; }
+}
+@media (max-width: 375px) {
+  #descubre-mecenazgo .mx3-photo-stage { min-height: 250px; }
+  #descubre-mecenazgo .mx3-actions { grid-template-columns: 1fr; }
+  #descubre-mecenazgo .mx3-copy h3 { font-size: 27px; }
+  #evolucion-del-creador h2 { font-size: 28px; }
+  #pie-de-pagina .mf-logo { font-size: 34px; }
+  #pie-de-pagina .mf-logo em { font-size: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #descubre-mecenazgo *, #evolucion-del-creador *,
+  #casino-de-puerto-rico *, #pie-de-pagina * {
+    transition-duration: .01ms !important;
+  }
+}
+
+  </style>
 </head>
 <body>
   <!-- Local SVG icon library, so icons work without additional packages. -->
@@ -625,8 +1375,8 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
         <span class="tagline">PROYECTOS QUE HACEN<br>UN MEJOR PUERTO RICO</span>
       </a>
       <nav class="nav-links flex items-center" aria-label="Navegación principal">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#mecenas">Mecenas</a>
+        <a href="http://localhost:5173/mecenazgo/proyectos">Proyectos</a>
+        <a href="http://localhost:5173/mecenazgo/mecenas">Mecenas</a>
         <a href="#historias">Historias de éxito</a>
         <a href="#eventos">Eventos</a>
         <a href="#impacto">Impacto</a>
@@ -652,8 +1402,8 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Navegación móvil" hidden>
       <a href="historia.html">Historia</a><a href="#descubre-mecenazgo">Plataforma</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#mecenas">Mecenas</a>
+      <a href="http://localhost:5173/mecenazgo/proyectos">Proyectos</a>
+      <a href="http://localhost:5173/mecenazgo/mecenas">Mecenas</a>
       <a href="#historias">Historias de éxito</a>
       <a href="#eventos">Eventos</a>
       <a href="#impacto">Impacto</a>
@@ -709,7 +1459,7 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
       <section id="proyectos" aria-labelledby="projectsTitle">
         <div class="section-head">
           <div class="heading-group"><h2 id="projectsTitle" class="section-heading">Proyectos destacados</h2><span class="heading-dash" aria-hidden="true"></span></div>
-          <button type="button" class="text-link" data-catalog="projects">Ver todos los proyectos <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          <a class="text-link" href="http://localhost:5173/mecenazgo/proyectos">Ver todos los proyectos <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="project-list grid">
           <button class="project-card" data-kind="project" data-id="solar" type="button">
@@ -736,27 +1486,27 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
       <section id="mecenas" aria-labelledby="mentorsTitle">
         <div class="section-head">
           <div class="heading-group"><h2 id="mentorsTitle" class="section-heading">Mecenas spotlight</h2><span class="heading-dash" aria-hidden="true"></span></div>
-          <button type="button" class="text-link" data-catalog="mentors">Ver todos los Mecenas <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          <a class="text-link" href="http://localhost:5173/mecenazgo/mecenas">Ver todos los Mecenas <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="mentor-list grid">
-          <button class="mentor-card" data-kind="mentor" data-id="laura" type="button">
+          <a class="mentor-card" data-id="laura" href="http://localhost:5173/mecenazgo/mecenas/laura">
             <img src="data:image/webp;base64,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" width="142" height="118" alt="Laura Méndez" loading="lazy">
             <h3 class="mentor-name">Laura Méndez</h3>
             <div class="mentor-specialty">Tecnología · Educación</div>
             <p class="mentor-quote">“Creo en el talento local y en su capacidad de resolver grandes desafíos.”</p>
-          </button>
-          <button class="mentor-card" data-kind="mentor" data-id="carlos" type="button">
+          </a>
+          <a class="mentor-card" data-id="carlos" href="http://localhost:5173/mecenazgo/mecenas/carlos">
             <img src="data:image/webp;base64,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" width="141" height="118" alt="Carlos Rivera" loading="lazy">
             <h3 class="mentor-name">Carlos Rivera</h3>
             <div class="mentor-specialty">Impacto social</div>
             <p class="mentor-quote">“Apoyo proyectos que generan oportunidades reales en Puerto Rico.”</p>
-          </button>
-          <button class="mentor-card" data-kind="mentor" data-id="maria" type="button">
+          </a>
+          <a class="mentor-card" data-id="maria" href="http://localhost:5173/mecenazgo/mecenas/maria">
             <img src="data:image/webp;base64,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" width="143" height="118" alt="María Torres" loading="lazy">
             <h3 class="mentor-name">María Torres</h3>
             <div class="mentor-specialty">Salud · Bienestar</div>
             <p class="mentor-quote">“La innovación también es una forma de cuidar a nuestra gente.”</p>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -922,7 +1672,7 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
 <div class="shell"><!-- closing banner retains its original width -->
 <div class="bottom-banner flex items-center justify-between">
       <p>Más proyectos. Más talento. Un mejor Puerto Rico.</p>
-      <button type="button" class="gold-button" data-catalog="projects">Explora el ecosistema <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+      <a class="gold-button" href="http://localhost:5173/mecenazgo/proyectos">Explora el ecosistema <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
     </div>
     </div><!-- /.shell · existing closing banner -->
   </main>
@@ -935,7 +1685,7 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
     </div>
     <div class="mf-columns">
       <div class="mf-brand"><a href="index.html" class="mf-logo" aria-label="Mecenas.com, volver al inicio">mecenas<em>.com</em></a><p>Una iniciativa del Casino de Puerto Rico que conecta talento emergente con profesionales dispuestos a construir nuevas oportunidades.</p><small>Inspirados en la tradición desde 1911</small></div>
-      <div class="mf-col"><h3>Explorar</h3><button type="button" data-catalog="projects">Proyectos</button><button type="button" data-catalog="mentors">Mecenas</button><button type="button" data-catalog="stories">Historias de éxito</button><button type="button" data-catalog="events">Eventos</button></div>
+      <div class="mf-col"><h3>Explorar</h3><a href="http://localhost:5173/mecenazgo/proyectos">Proyectos</a><a href="http://localhost:5173/mecenazgo/mecenas">Mecenas</a><button type="button" data-catalog="stories">Historias de éxito</button><button type="button" data-catalog="events">Eventos</button></div>
       <div class="mf-col"><h3>Conocer</h3><a href="historia.html">Historia del mecenazgo</a><a href="#descubre-mecenazgo" data-mx3-open="platform">Plataforma</a><a href="historia.html#casino-1911">Casino de Puerto Rico</a><a href="historia.html#siglo-xxi">Visión del siglo XXI</a></div>
       <div class="mf-col"><h3>Participar</h3><button type="button" data-open="join">Únete al ecosistema</button><button type="button" data-catalog="opportunities">Oportunidades</button><a href="historia.html#siglo-xxi">Nuestro propósito</a></div>
     </div>
@@ -1054,7 +1804,13 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
       }
     }
 
+    const MECENAS_PROFILE_BASE = 'http://localhost:5173/mecenazgo/mecenas';
+
     function openItem(kind, id) {
+      if (kind === 'mentor') {
+        window.location.assign(`${MECENAS_PROFILE_BASE}/${encodeURIComponent(id)}`);
+        return;
+      }
       const dictionaries = { project: projects, mentor: mentors, news, opportunity: opportunities, event: events, story: stories };
       const item = dictionaries[kind]?.[id];
       if (!item) return;
@@ -1083,10 +1839,10 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
     };
     function catalogCards(catalog, filter = 'Todos') {
       return Object.entries(catalog.items).filter(([, item]) => filter === 'Todos' || item.category === filter).map(([id, item]) => `
-        <button class="catalog-card" type="button" data-kind="${catalog.kind}" data-id="${id}">
+        ${catalog.kind === 'mentor' ? `<a class="catalog-card" href="${MECENAS_PROFILE_BASE}/${encodeURIComponent(id)}">` : `<button class="catalog-card" type="button" data-kind="${catalog.kind}" data-id="${id}">`}
           ${item.image ? `<img src="${item.image}" alt="" loading="lazy">` : `<div style="height:110px;background:#f1efe8;display:grid;place-items:center;color:#a88949;font-size:31px">✦</div>`}
           <strong>${escapeHTML(item.name)}</strong><span>${escapeHTML(item.category || '')}</span>
-        </button>`).join('');
+        ${catalog.kind === 'mentor' ? '</a>' : '</button>'}`).join('');
     }
     function openCatalog(name) {
       const catalog = catalogs[name];
@@ -1108,7 +1864,9 @@ body{margin:0;background:#fbfaf8;color:#10213e;font-family:Georgia,serif}button{
     function renderSearch(query = '') {
       const q = accentless(query.trim());
       const matching = searchIndex.filter(item => accentless(`${item.name} ${item.category} ${item.keywords || ''} ${item.text || ''}`).includes(q)).slice(0,9);
-      searchResults.innerHTML = matching.length ? matching.map(item => `<button type="button" class="search-result" data-kind="${item.kind}" data-id="${item.id}"><span class="latest-type">${escapeHTML(item.category)}</span><strong>${escapeHTML(item.name)}</strong></button>`).join('') : '<p class="no-results">No se encontraron resultados.</p>';
+      searchResults.innerHTML = matching.length ? matching.map(item => item.kind === 'mentor'
+        ? `<a class="search-result" href="${MECENAS_PROFILE_BASE}/${encodeURIComponent(item.id)}"><span class="latest-type">${escapeHTML(item.category)}</span><strong>${escapeHTML(item.name)}</strong></a>`
+        : `<button type="button" class="search-result" data-kind="${item.kind}" data-id="${item.id}"><span class="latest-type">${escapeHTML(item.category)}</span><strong>${escapeHTML(item.name)}</strong></button>`).join('') : '<p class="no-results">No se encontraron resultados.</p>';
     }
     function closeSearch() { searchPanel.hidden = true; searchToggle.setAttribute('aria-expanded','false'); }
     function closeMobile() { mobileMenu.hidden = true; mobileToggle.setAttribute('aria-expanded','false'); }
