@@ -1204,6 +1204,12 @@
 @media(prefers-reduced-motion:reduce) { #historia .mhv-chapter, #historia .mhv-arrow { transition:none; } }
 
 
+/* Slightly wider historical / platform explorer on desktop.
+   Other page sections and mobile spacing are deliberately unchanged. */
+@media (min-width: 1024px) {
+  #historia > .mobile-section { max-width: 1440px; }
+}
+
 /* If the external full-resolution photo cannot load, retain the original
    embedded thumbnail without drawing the new player overlays over it. */
 .mp2-video-preview.mp2-video-fallback .mp2-video-play,
@@ -1749,7 +1755,7 @@
       <div class="site-width">
         <div class="section-heading">
           <h2 id="projects-title" class="display">Proyectos destacados</h2>
-          <a href="projects.html" class="view-all" id="view-all">Ver todos los proyectos <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="http://localhost:5173/mecenazgo/proyectos" class="view-all" id="view-all">Ver todos los proyectos <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="filter-list" id="filters" aria-label="Filtrar proyectos">
           <button class="filter-chip" type="button" aria-pressed="true" data-filter="Todos">Todos</button>
@@ -1778,7 +1784,7 @@
             <h2 class="mp-editorial-heading" id="mp-mecenas-title">Mecenas spotlight</h2>
             <p class="mp-editorial-intro">Conoce a quienes creen en el talento y lo convierten en oportunidades.</p>
           </div>
-          <button class="mp-editorial-all" type="button" data-mp-collection="mecenas">Ver todos los mecenas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="mp-editorial-all" href="http://localhost:5173/mecenazgo/mecenas">Ver todos los mecenas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="mp-people-grid">
           <article class="mp-featured-patron">
